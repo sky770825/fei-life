@@ -3,17 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>菲 @mmm999_39</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>菲 @mmm999_39 | 活潑生活風格</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #FF8C69;
       --primary-dark: #E07050;
       --accent: #FFB347;
       --bg: #FFF5EE;
-      --text: #3D3D3D;
-      --text-light: #7A7A7A;
+      --bg-white: #ffffff;
+      --text: #1a1a1a;
+      --text-light: #6b7280;
+      --text-muted: #9ca3af;
       --accent2: #87CEEB;
+      --border: #e5e7eb;
+      --radius-btn: 6px;
+      --radius-card: 8px;
     }
 
     * {
@@ -23,258 +30,721 @@
     }
 
     body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background-color: var(--bg);
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif;
+      background-color: var(--bg-white);
       color: var(--text);
       font-size: 16px;
       line-height: 1.6;
     }
 
-    h1 { font-size: 36px; font-weight: 700; }
-    h2 { font-size: 24px; font-weight: 500; }
+    h1, h2, h3 { font-weight: 700; }
+    h1 { font-size: 48px; line-height: 1.1; }
+    h2 { font-size: 32px; }
+    h3 { font-size: 20px; }
 
     .container {
-      max-width: 960px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(230,57,70,0.85) 0%, rgba(241,196,15,0.85) 100%), url('images/hero-1.jpg') center/cover no-repeat;
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 16px 0;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: white;
-      text-align: center;
-      padding: 80px 20px;
-    }
-
-    .hero h1 {
-      font-size: 32px;
-      margin-bottom: 16px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-    }
-
-    .hero .bio {
-      font-size: 14px;
-      max-width: 500px;
-      margin: 0 auto 20px;
-      opacity: 0.95;
-    }
-
-    .hero .handle {
-      font-size: 18px;
       font-weight: 700;
-      background: rgba(255,255,255,0.2);
-      display: inline-block;
-      padding: 8px 24px;
-      border-radius: 20px;
+      font-size: 18px;
     }
 
-    /* Section */
-    section {
-      padding: 60px 0;
+    .logo-text {
+      font-weight: 700;
+      font-size: 20px;
     }
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 40px;
-      color: var(--primary-dark);
+    .nav-links {
+      display: flex;
+      gap: 32px;
     }
 
-    /* 精選內容 */
-    .cards {
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 160px 0 100px;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-white) 100%);
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
     }
 
-    .card {
+    .hero-content h1 {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 24px;
+    }
+
+    .hero-bio {
+      font-size: 18px;
+      color: var(--text-light);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .stat {
+      text-align: left;
+    }
+
+    .stat-number {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
       background: white;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 20px 60px rgba(255,140,105,0.2);
+      border: 1px solid var(--border);
     }
 
-    .card img {
+    .hero-card img {
       width: 100%;
-      height: 200px;
+      height: 300px;
       object-fit: cover;
     }
 
-    .card-body {
-      padding: 20px;
+    .hero-card-body {
+      padding: 24px;
     }
 
-    .card-tag {
-      display: inline-block;
-      background: var(--accent);
-      color: white;
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 12px;
+    .hero-card-body h3 {
       margin-bottom: 8px;
     }
 
-    .card h3 {
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .card p {
+    .hero-card-body p {
       color: var(--text-light);
       font-size: 14px;
     }
 
-    /* 興趣牆 */
-    .interests {
-      background: white;
-      padding: 60px 0;
+    /* Features Section */
+    .features {
+      padding: 100px 0;
+      background: var(--bg-white);
     }
 
-    .tags {
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .section-header h2 {
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--text-light);
+      font-size: 18px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(255,140,105,0.15);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon.food {
+      background: linear-gradient(135deg, #FF8C69 0%, #FFB347 100%);
+    }
+
+    .feature-icon.pet {
+      background: linear-gradient(135deg, #87CEEB 0%, #64B5F6 100%);
+    }
+
+    .feature-icon.life {
+      background: linear-gradient(135deg, #FFB347 0%, #FFD54F 100%);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--text-light);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Products Section */
+    .products {
+      padding: 100px 0;
+      background: var(--bg);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .product-card-body {
+      padding: 16px;
+    }
+
+    .product-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .product-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .product-card p {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Interests Section */
+    .interests {
+      padding: 100px 0;
+      background: var(--bg-white);
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 16px;
     }
 
-    .tag {
+    .interest-tag {
       background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
       color: white;
-      padding: 16px 32px;
-      border-radius: 50px;
-      font-size: 18px;
-      font-weight: 500;
-      box-shadow: 0 4px 12px rgba(255,140,105,0.3);
-    }
-
-    /* 社群 */
-    .social {
+      padding: 20px 24px;
+      border-radius: var(--radius-card);
       text-align: center;
-      padding: 60px 20px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    }
-
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--primary-dark);
-      color: white;
-      text-decoration: none;
-      padding: 16px 40px;
-      border-radius: 50px;
-      font-size: 18px;
-      font-weight: 500;
-      box-shadow: 0 4px 16px rgba(224,112,80,0.4);
+      font-weight: 600;
+      font-size: 15px;
       transition: transform 0.2s;
     }
 
-    .social-btn:hover {
+    .interest-tag:hover {
       transform: scale(1.05);
     }
 
+    .interest-tag span {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    /* Social Section */
+    .social {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    }
+
+    .social-box {
+      background: white;
+      border-radius: 16px;
+      padding: 60px;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .social-box h2 {
+      margin-bottom: 12px;
+    }
+
+    .social-box > p {
+      color: var(--text-light);
+      margin-bottom: 32px;
+    }
+
+    .social-stat {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-bottom: 32px;
+    }
+
+    .social-stat .stat-number {
+      color: var(--primary);
+    }
+
+    .social-stat .stat-label {
+      color: var(--text-muted);
+    }
+
+    .threads-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+
+    .threads-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
     .threads-icon {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       background: white;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-      color: var(--primary-dark);
       font-weight: 700;
+      color: var(--primary);
     }
 
     /* Footer */
     footer {
-      text-align: center;
-      padding: 30px;
-      color: var(--text-light);
-      font-size: 14px;
+      background: var(--text);
+      color: white;
+      padding: 60px 0 40px;
     }
 
-    @media (min-width: 768px) {
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 12px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { order: -1; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .interests-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
       h1 { font-size: 36px; }
-      .hero h1 { font-size: 42px; }
-      .hero { padding: 100px 20px; }
-      .cards { grid-template-columns: repeat(3, 1fr); }
-      .card img { height: 180px; }
+      h2 { font-size: 26px; }
+      .nav-links { display: none; }
+      .hero-stats { gap: 32px; }
+      .stat-number { font-size: 32px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .interests-grid { grid-template-columns: repeat(2, 1fr); }
+      .social-box { padding: 40px 24px; }
+      .social-stat { flex-direction: column; gap: 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Hero -->
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-avatar">菲</div>
+        <span class="logo-text">菲 @mmm999_39</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">精選內容</a>
+        <a href="#products">美食推薦</a>
+        <a href="#interests">興趣牆</a>
+        <a href="#social">追蹤我</a>
+      </div>
+      <a href="https://www.threads.net/@mmm999_39" class="nav-cta" target="_blank">Threads</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-      <h1>我的脆是用來娛樂搞笑的</h1>
-      <p class="bio">愛吃｜愛玩｜愛分享｜愛購物 ⚡️愛養寵物 #我愛大元氣寵物</p>
-      <span class="handle">@mmm999_39</span>
-    </div>
-  </section>
-
-  <!-- 精選內容 -->
-  <section>
-    <div class="container">
-      <h2 class="section-title">精選內容</h2>
-      <div class="cards">
-        <div class="card">
-          <img src="images/hero-1.jpg" alt="菲的美食生活" onerror="this.style.display='none'">
-          <div class="card-body">
-            <span class="card-tag">美食</span>
-            <h3>吃遍美食大小事</h3>
-            <p>探索各式各樣的美味料理，分享我的私藏口袋名單</p>
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>我的脆是用來<br>娛樂搞笑的 🎉</h1>
+          <p class="hero-bio">愛吃｜愛玩｜愛分享｜愛購物<br>愛養寵物 #我愛大元氣寵物</p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-number">1,455</div>
+              <div class="stat-label">粉絲</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">500+</div>
+              <div class="stat-label">美食推薦</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">快樂分享</div>
+            </div>
           </div>
+          <a href="https://www.threads.net/@mmm999_39" class="hero-cta" target="_blank">
+            追蹤我 →
+          </a>
         </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="寵物">
-          <div class="card-body">
-            <span class="card-tag">寵物</span>
-            <h3>毛小孩日常</h3>
-            <p>記錄我家寶貝的可愛瞬間，#我愛大元氣寵物</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=600&q=80" alt="生活">
-          <div class="card-body">
-            <span class="card-tag">生活</span>
-            <h3>生活大小事</h3>
-            <p>分享玩樂、購物與日常的點點滴滴</p>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="images/hero-1.jpg" alt="菲的美食生活" onerror="this.src='images/01_menu_cover_1.png'">
+            <div class="hero-card-body">
+              <h3>🍜 吃遍美食大小事</h3>
+              <p>探索各式各樣的美味料理，分享我的私藏口袋名單</p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 興趣牆 -->
-  <section class="interests">
+  <!-- Features Section -->
+  <section class="features" id="features">
     <div class="container">
-      <h2 class="section-title">興趣牆</h2>
-      <div class="tags">
-        <span class="tag">🍜 愛吃</span>
-        <span class="tag">🎮 愛玩</span>
-        <span class="tag">📸 愛分享</span>
-        <span class="tag">🛒 愛購物</span>
-        <span class="tag">🐾 愛養寵物</span>
+      <div class="section-header">
+        <h2>我在分享什麼</h2>
+        <p>美食、寵物、生活——記錄每一個開心的瞬間</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon food">🍜</div>
+          <h3>美食分享</h3>
+          <p>探索各式各樣的美味料理，分享我的私藏口袋名單，從街邊小吃到網美餐廳不藏私</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon pet">🐾</div>
+          <h3>毛小孩日常</h3>
+          <p>記錄我家寶貝的可愛瞬間，#我愛大元氣寵物 一起分享毛小孩的療癒生活</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon life">🛒</div>
+          <h3>生活玩樂</h3>
+          <p>分享玩樂、購物與日常的點點滴滴，一起發現生活中的小確幸</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 社群連結 -->
-  <section class="social">
+  <!-- Products Section -->
+  <section class="products" id="products">
     <div class="container">
-      <h2>追蹤我</h2>
-      <p style="color: var(--text); margin: 16px 0 30px; opacity: 0.9;">1,455 位粉絲正在追蹤</p>
-      <a href="https://www.threads.net/@mmm999_39" class="social-btn" target="_blank">
-        <span class="threads-icon">◎</span>
-        Threads
-      </a>
+      <div class="section-header">
+        <h2>精選美食推薦</h2>
+        <p>鹽烤、蒜烤、胡椒烤——我的私藏美食清單</p>
+      </div>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="images/products/product_01_salt_grilled.png" alt="鹽烤">
+          <div class="product-card-body">
+            <span class="product-tag">鹽烤</span>
+            <h4>鹽烤鮮魚</h4>
+            <p>清爽鹽味・原味呈現</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="images/products/product_02_pepper_grilled.png" alt="胡椒烤">
+          <div class="product-card-body">
+            <span class="product-tag">胡椒烤</span>
+            <h4>胡椒烤魚</h4>
+            <p>香氣四溢・微微辛辣</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="images/products/product_03_garlic_grilled.png" alt="蒜烤">
+          <div class="product-card-body">
+            <span class="product-tag">蒜烤</span>
+            <h4>蒜烤海鮮</h4>
+            <p>蒜香濃郁・吮指回味</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <img src="images/products/product_04_spicy_grilled.png" alt="辣烤">
+          <div class="product-card-body">
+            <span class="product-tag">辣烤</span>
+            <h4>辣烤料理</h4>
+            <p>嗜辣者最愛・過癮享受</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- Interests Section -->
+  <section class="interests" id="interests">
+    <div class="container">
+      <div class="section-header">
+        <h2>興趣牆</h2>
+        <p>這些事情讓我生活充滿活力</p>
+      </div>
+      <div class="interests-grid">
+        <div class="interest-tag">
+          <span>🍜</span>
+          愛吃
+        </div>
+        <div class="interest-tag">
+          <span>🎮</span>
+          愛玩
+        </div>
+        <div class="interest-tag">
+          <span>📸</span>
+          愛分享
+        </div>
+        <div class="interest-tag">
+          <span>🛒</span>
+          愛購物
+        </div>
+        <div class="interest-tag">
+          <span>🐾</span>
+          愛養寵物
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Section -->
+  <section class="social" id="social">
+    <div class="container">
+      <div class="social-box">
+        <h2>追蹤我 🎉</h2>
+        <p>一起分享生活的點點滴滴</p>
+        <div class="social-stat">
+          <div class="stat">
+            <div class="stat-number">1,455</div>
+            <div class="stat-label">粉絲正在追蹤</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">篇貼文</div>
+          </div>
+        </div>
+        <a href="https://www.threads.net/@mmm999_39" class="threads-btn" target="_blank">
+          <span class="threads-icon">◎</span>
+          Threads 追起來
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer>
-    <p>© 2025 菲 @mmm999_39 · 個人娛樂/生活內容</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>菲 @mmm999_39</h3>
+          <p>愛吃｜愛玩｜愛分享｜愛購物<br>⚡️愛養寵物 #我愛大元氣寵物</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速連結</h4>
+          <a href="#features">精選內容</a>
+          <a href="#products">美食推薦</a>
+          <a href="#interests">興趣牆</a>
+        </div>
+        <div class="footer-col">
+          <h4>社群</h4>
+          <a href="https://www.threads.net/@mmm999_39" target="_blank">Threads</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 菲 @mmm999_39 · 個人娛樂/生活內容</p>
+        <p>Made with ❤️</p>
+      </div>
+    </div>
   </footer>
 
 </body>
