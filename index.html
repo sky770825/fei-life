@@ -3,749 +3,497 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>菲 @mmm999_39 | 活潑生活風格</title>
+  <title>菲 @mmm999_39｜愛吃愛玩愛分享</title>
+  <meta name="description" content="菲（@mmm999_39）- 個人生活博主。愛吃、愛玩、愛分享、愛購物、愛養寵物。#我愛大元氣寵物">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #FF8C69;
-      --primary-dark: #E07050;
-      --accent: #FFB347;
-      --bg: #FFF5EE;
-      --bg-white: #ffffff;
-      --text: #1a1a1a;
-      --text-light: #6b7280;
-      --text-muted: #9ca3af;
-      --accent2: #87CEEB;
-      --border: #e5e7eb;
-      --radius-btn: 6px;
-      --radius-card: 8px;
+      --pink: #FF8C69;
+      --pink-light: #FFB4A2;
+      --yellow: #FFD166;
+      --yellow-light: #FFF0C3;
+      --mint: #A8E6CF;
+      --mint-light: #D4F5E9;
+      --sky: #87CEEB;
+      --sky-light: #C8E9F7;
+      --lavender: #C9B1FF;
+      --bg: #FFFBF7;
+      --bg-warm: #FFF8F0;
+      --text: #3D3D3D;
+      --text-light: #7A7A7A;
+      --white: #FFFFFF;
+      --radius: 16px;
+      --radius-sm: 10px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif;
-      background-color: var(--bg-white);
+      font-family: 'Noto Sans TC', 'Nunito', sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    h1, h2, h3 { font-weight: 700; }
-    h1 { font-size: 48px; line-height: 1.1; }
-    h2 { font-size: 32px; }
-    h3 { font-size: 20px; }
+    a { text-decoration: none; color: inherit; }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
+    /* FLOATING DECO */
+    .deco {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: 2rem;
+      opacity: 0.15;
+    }
+    .deco-1 { top: 10%; left: 5%; animation: float 6s ease-in-out infinite; }
+    .deco-2 { top: 30%; right: 8%; animation: float 8s ease-in-out infinite 1s; }
+    .deco-3 { bottom: 20%; left: 10%; animation: float 7s ease-in-out infinite 2s; }
+    .deco-4 { bottom: 15%; right: 5%; animation: float 5s ease-in-out infinite 0.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
     }
 
-    /* Navigation */
+    /* NAV */
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      top: 0; left: 0; right: 0;
       z-index: 100;
-      padding: 16px 0;
-    }
-
-    nav .container {
+      padding: 1rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: rgba(255,251,247,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(255,140,105,0.1);
     }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .logo-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: 700;
-      font-size: 18px;
-    }
-
-    .logo-text {
-      font-weight: 700;
-      font-size: 20px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-light);
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-cta {
-      background: var(--primary);
-      color: white;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: var(--radius-btn);
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-
-    .nav-cta:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 160px 0 100px;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--bg-white) 100%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .hero-content h1 {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    .nav-logo {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-bottom: 24px;
     }
-
-    .hero-bio {
-      font-size: 18px;
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
       color: var(--text-light);
-      margin-bottom: 32px;
-      line-height: 1.7;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
+    .nav-links a:hover { color: var(--pink); }
+    .nav-follow {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-light) 100%);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .nav-follow:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(255,140,105,0.4); }
 
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-shape {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(255,209,102,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 60%, rgba(255,140,105,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(168,230,207,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-content {
+      text-align: center;
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-emoji {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--yellow-light) 0%, var(--yellow) 100%);
+      color: #8B6914;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+    .hero-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 50%, var(--mint) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-handle {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+    .hero-handle span { color: var(--pink); font-weight: 700; }
+    .hero-bio {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+      background: var(--white);
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(255,140,105,0.1);
+      border: 2px solid rgba(255,140,105,0.1);
+    }
+    .hero-bio .tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--mint-light) 0%, var(--mint) 100%);
+      color: #2D7A55;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
     .hero-stats {
       display: flex;
-      gap: 48px;
-      margin-bottom: 40px;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
     }
-
-    .stat {
-      text-align: left;
+    .stat-box {
+      background: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 2px solid rgba(255,140,105,0.1);
+      text-align: center;
+      min-width: 100px;
     }
-
-    .stat-number {
-      font-size: 40px;
-      font-weight: 700;
-      color: var(--primary);
-      line-height: 1;
+    .stat-box .num {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-
-    .stat-label {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
+    .stat-box .label { font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem; }
     .hero-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: var(--primary);
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-light) 100%);
       color: white;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: var(--radius-btn);
-      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
       transition: all 0.2s;
     }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,140,105,0.4); }
 
-    .hero-cta:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
+    /* INTERESTS */
+    #interests { padding: 5rem 2rem; background: var(--bg-warm); }
+    .section-center { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+    .section-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+    .section-title {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
     }
-
-    .hero-visual {
-      position: relative;
-    }
-
-    .hero-card {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(255,140,105,0.2);
-      border: 1px solid var(--border);
-    }
-
-    .hero-card img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-    }
-
-    .hero-card-body {
-      padding: 24px;
-    }
-
-    .hero-card-body h3 {
-      margin-bottom: 8px;
-    }
-
-    .hero-card-body p {
-      color: var(--text-light);
-      font-size: 14px;
-    }
-
-    /* Features Section */
-    .features {
-      padding: 100px 0;
-      background: var(--bg-white);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 60px;
-    }
-
-    .section-header h2 {
-      margin-bottom: 16px;
-    }
-
-    .section-header p {
-      color: var(--text-light);
-      font-size: 18px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: var(--bg);
-      border-radius: var(--radius-card);
-      padding: 32px;
-      border: 1px solid transparent;
-      transition: all 0.2s;
-    }
-
-    .feature-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(255,140,105,0.15);
-    }
-
-    .feature-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
-
-    .feature-icon.food {
-      background: linear-gradient(135deg, #FF8C69 0%, #FFB347 100%);
-    }
-
-    .feature-icon.pet {
-      background: linear-gradient(135deg, #87CEEB 0%, #64B5F6 100%);
-    }
-
-    .feature-icon.life {
-      background: linear-gradient(135deg, #FFB347 0%, #FFD54F 100%);
-    }
-
-    .feature-card h3 {
-      margin-bottom: 12px;
-    }
-
-    .feature-card p {
-      color: var(--text-light);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    /* Products Section */
-    .products {
-      padding: 100px 0;
-      background: var(--bg);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .product-card {
-      background: white;
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      transition: all 0.2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-    }
-
-    .product-card img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-    }
-
-    .product-card-body {
-      padding: 16px;
-    }
-
-    .product-tag {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 8px;
-    }
-
-    .product-card h4 {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .product-card p {
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    /* Interests Section */
-    .interests {
-      padding: 100px 0;
-      background: var(--bg-white);
-    }
-
+    .section-sub { color: var(--text-light); font-size: 0.95rem; }
     .interests-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-    }
-
-    .interest-tag {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-      color: white;
-      padding: 20px 24px;
-      border-radius: var(--radius-card);
-      text-align: center;
-      font-weight: 600;
-      font-size: 15px;
-      transition: transform 0.2s;
-    }
-
-    .interest-tag:hover {
-      transform: scale(1.05);
-    }
-
-    .interest-tag span {
-      display: block;
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    /* Social Section */
-    .social {
-      padding: 100px 0;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-    }
-
-    .social-box {
-      background: white;
-      border-radius: 16px;
-      padding: 60px;
-      text-align: center;
-      max-width: 600px;
+      gap: 1rem;
+      max-width: 900px;
       margin: 0 auto;
     }
-
-    .social-box h2 {
-      margin-bottom: 12px;
+    .interest-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      cursor: pointer;
     }
-
-    .social-box > p {
-      color: var(--text-light);
-      margin-bottom: 32px;
+    .interest-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      border-color: var(--pink);
+      box-shadow: 0 8px 25px rgba(255,140,105,0.15);
     }
+    .interest-card .icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+    .interest-card .label { font-weight: 700; font-size: 0.9rem; }
+    .interest-card:nth-child(1) { background: linear-gradient(135deg, #FFE5E0 0%, #FFCFC9 100%); }
+    .interest-card:nth-child(2) { background: linear-gradient(135deg, #FFF0C3 0%, #FFE599 100%); }
+    .interest-card:nth-child(3) { background: linear-gradient(135deg, #D4F5E9 0%, #A8E6CF 100%); }
+    .interest-card:nth-child(4) { background: linear-gradient(135deg, #E0F0FF 0%, #B8D9FF 100%); }
+    .interest-card:nth-child(5) { background: linear-gradient(135deg, #F0E6FF 0%, #D4BFFF 100%); }
 
-    .social-stat {
+    /* POSTS */
+    #posts { padding: 5rem 2rem; background: var(--bg); }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .post-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+    .post-card:hover { transform: translateY(-4px); border-color: var(--yellow); box-shadow: 0 8px 25px rgba(255,209,102,0.2); }
+    .post-img {
+      height: 180px;
+      background: linear-gradient(135deg, var(--yellow-light) 0%, var(--pink-light) 100%);
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 60px;
-      margin-bottom: 32px;
+      font-size: 4rem;
     }
-
-    .social-stat .stat-number {
-      color: var(--primary);
+    .post-body { padding: 1.2rem; }
+    .post-category {
+      display: inline-block;
+      background: var(--yellow-light);
+      color: #8B6914;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
     }
+    .post-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+    .post-desc { font-size: 0.85rem; color: var(--text-light); }
 
-    .social-stat .stat-label {
-      color: var(--text-muted);
+    /* THREADS CTA */
+    #cta {
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 50%, var(--mint) 100%);
+      text-align: center;
     }
-
-    .threads-btn {
+    .cta-box {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 3rem;
+      max-width: 500px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    .cta-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .cta-box h2 {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .cta-box p { color: var(--text-light); margin-bottom: 1.5rem; }
+    .cta-btn {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      background: var(--primary);
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
       color: white;
-      text-decoration: none;
-      padding: 16px 40px;
-      border-radius: var(--radius-btn);
-      font-weight: 600;
-      font-size: 18px;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
       transition: all 0.2s;
     }
+    .cta-btn:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(255,140,105,0.4); }
 
-    .threads-btn:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-    }
-
-    .threads-icon {
-      width: 28px;
-      height: 28px;
-      background: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    /* Footer */
+    /* FOOTER */
     footer {
       background: var(--text);
-      color: white;
-      padding: 60px 0 40px;
+      color: rgba(255,255,255,0.7);
+      padding: 2.5rem 2rem;
+      text-align: center;
     }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 60px;
-      margin-bottom: 40px;
+    footer .brand {
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--pink);
+      margin-bottom: 0.3rem;
     }
-
-    .footer-brand h3 {
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-
-    .footer-brand p {
-      color: rgba(255,255,255,0.6);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .footer-col h4 {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: rgba(255,255,255,0.4);
-      margin-bottom: 20px;
-    }
-
-    .footer-col a {
-      display: block;
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      font-size: 14px;
-      margin-bottom: 12px;
-      transition: color 0.2s;
-    }
-
-    .footer-col a:hover {
-      color: var(--primary);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      color: rgba(255,255,255,0.4);
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .hero-visual { order: -1; }
-      .features-grid { grid-template-columns: repeat(2, 1fr); }
-      .products-grid { grid-template-columns: repeat(2, 1fr); }
-      .interests-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    footer p { font-size: 0.8rem; }
 
     @media (max-width: 768px) {
-      h1 { font-size: 36px; }
-      h2 { font-size: 26px; }
-      .nav-links { display: none; }
-      .hero-stats { gap: 32px; }
-      .stat-number { font-size: 32px; }
-      .features-grid { grid-template-columns: 1fr; }
-      .products-grid { grid-template-columns: repeat(2, 1fr); }
-      .interests-grid { grid-template-columns: repeat(2, 1fr); }
-      .social-box { padding: 40px 24px; }
-      .social-stat { flex-direction: column; gap: 24px; }
-      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .interests-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-stats { gap: 1rem; }
+      nav .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
+  <!-- Floating decorations -->
+  <span class="deco deco-1">🌸</span>
+  <span class="deco deco-2">✨</span>
+  <span class="deco deco-3">🐾</span>
+  <span class="deco deco-4">💕</span>
 
-  <!-- Navigation -->
+  <!-- NAV -->
   <nav>
-    <div class="container">
-      <a href="#" class="logo">
-        <div class="logo-avatar">菲</div>
-        <span class="logo-text">菲 @mmm999_39</span>
-      </a>
-      <div class="nav-links">
-        <a href="#features">精選內容</a>
-        <a href="#products">美食推薦</a>
-        <a href="#interests">興趣牆</a>
-        <a href="#social">追蹤我</a>
-      </div>
-      <a href="https://www.threads.net/@mmm999_39" class="nav-cta" target="_blank">Threads</a>
+    <div class="nav-logo">菲の日常</div>
+    <div class="nav-links">
+      <a href="#interests">興趣</a>
+      <a href="#posts">分享</a>
+      <a href="#cta">追蹤</a>
     </div>
+    <a href="https://www.threads.net/@mmm999_39" target="_blank" class="nav-follow">追蹤我 ✨</a>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <h1>我的脆是用來<br>娛樂搞笑的 🎉</h1>
-          <p class="hero-bio">愛吃｜愛玩｜愛分享｜愛購物<br>愛養寵物 #我愛大元氣寵物</p>
-          <div class="hero-stats">
-            <div class="stat">
-              <div class="stat-number">1,455</div>
-              <div class="stat-label">粉絲</div>
-            </div>
-            <div class="stat">
-              <div class="stat-number">500+</div>
-              <div class="stat-label">美食推薦</div>
-            </div>
-            <div class="stat">
-              <div class="stat-number">∞</div>
-              <div class="stat-label">快樂分享</div>
-            </div>
-          </div>
-          <a href="https://www.threads.net/@mmm999_39" class="hero-cta" target="_blank">
-            追蹤我 →
-          </a>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-content">
+      <span class="hero-emoji">👋</span>
+      <div class="hero-badge">個人生活博主</div>
+      <h1 class="hero-title">嗨！我是菲</h1>
+      <p class="hero-handle"><span>@mmm999_39</span></p>
+      <div class="hero-bio">
+        愛吃｜愛玩｜愛分享｜愛購物｜愛養寵物
+        <br>
+        <span class="tag">#我愛大元氣寵物</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="num">1,455</div>
+          <div class="label">粉絲</div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-card">
-            <img src="images/hero-1.jpg" alt="菲的美食生活" onerror="this.src='images/01_menu_cover_1.png'">
-            <div class="hero-card-body">
-              <h3>🍜 吃遍美食大小事</h3>
-              <p>探索各式各樣的美味料理，分享我的私藏口袋名單</p>
-            </div>
-          </div>
+        <div class="stat-box">
+          <div class="num">美食</div>
+          <div class="label">主要分享</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">生活</div>
+          <div class="label">日常記錄</div>
+        </div>
+      </div>
+      <a href="https://www.threads.net/@mmm999_39" target="_blank" class="hero-cta">
+        來 Threads 找我玩 💬
+      </a>
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <div class="section-center">
+      <span class="section-emoji">🎯</span>
+      <h2 class="section-title">我喜歡的事</h2>
+      <p class="section-sub">美食、寵物、生活、購物通通愛 ❤️</p>
+    </div>
+    <div class="interests-grid">
+      <div class="interest-card">
+        <span class="icon">🍜</span>
+        <div class="label">美食</div>
+      </div>
+      <div class="interest-card">
+        <span class="icon">✈️</span>
+        <div class="label">旅遊</div>
+      </div>
+      <div class="interest-card">
+        <span class="icon">🛍️</span>
+        <div class="label">購物</div>
+      </div>
+      <div class="interest-card">
+        <span class="icon">🐶</span>
+        <div class="label">寵物</div>
+      </div>
+      <div class="interest-card">
+        <span class="icon">📸</span>
+        <div class="label">生活</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTS -->
+  <section id="posts">
+    <div class="section-center">
+      <span class="section-emoji">📱</span>
+      <h2 class="section-title">最新分享</h2>
+      <p class="section-sub">不定時更新，歡迎追蹤 ✨</p>
+    </div>
+    <div class="posts-grid">
+      <div class="post-card">
+        <div class="post-img">🍜</div>
+        <div class="post-body">
+          <span class="post-category">美食</span>
+          <div class="post-title">今天吃了超好吃的小火鍋！</div>
+          <div class="post-desc">湯頭超濃郁，肉片也很嫩</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img">🐕</div>
+        <div class="post-body">
+          <span class="post-category">寵物</span>
+          <div class="post-title">我家毛小孩今天超開心</div>
+          <div class="post-desc">帶他去公園跑跑，玩到不想回家</div>
+        </div>
+      </div>
+      <div class="post-card">
+        <div class="post-img">🛍️</div>
+        <div class="post-body">
+          <span class="post-category">購物</span>
+          <div class="post-title">新買的包包好喜歡 💕</div>
+          <div class="post-desc">質感很好，價格也甜甜的</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-header">
-        <h2>我在分享什麼</h2>
-        <p>美食、寵物、生活——記錄每一個開心的瞬間</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon food">🍜</div>
-          <h3>美食分享</h3>
-          <p>探索各式各樣的美味料理，分享我的私藏口袋名單，從街邊小吃到網美餐廳不藏私</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon pet">🐾</div>
-          <h3>毛小孩日常</h3>
-          <p>記錄我家寶貝的可愛瞬間，#我愛大元氣寵物 一起分享毛小孩的療癒生活</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon life">🛒</div>
-          <h3>生活玩樂</h3>
-          <p>分享玩樂、購物與日常的點點滴滴，一起發現生活中的小確幸</p>
-        </div>
-      </div>
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta-box">
+      <span class="cta-emoji">💬</span>
+      <h2>想看更多日常？</h2>
+      <p>歡迎來 Threads 追蹤我，一起分享生活的美好！</p>
+      <a href="https://www.threads.net/@mmm999_39" target="_blank" class="cta-btn">
+        追蹤 @mmm999_39
+      </a>
     </div>
   </section>
 
-  <!-- Products Section -->
-  <section class="products" id="products">
-    <div class="container">
-      <div class="section-header">
-        <h2>精選美食推薦</h2>
-        <p>鹽烤、蒜烤、胡椒烤——我的私藏美食清單</p>
-      </div>
-      <div class="products-grid">
-        <div class="product-card">
-          <img src="images/products/product_01_salt_grilled.png" alt="鹽烤">
-          <div class="product-card-body">
-            <span class="product-tag">鹽烤</span>
-            <h4>鹽烤鮮魚</h4>
-            <p>清爽鹽味・原味呈現</p>
-          </div>
-        </div>
-        <div class="product-card">
-          <img src="images/products/product_02_pepper_grilled.png" alt="胡椒烤">
-          <div class="product-card-body">
-            <span class="product-tag">胡椒烤</span>
-            <h4>胡椒烤魚</h4>
-            <p>香氣四溢・微微辛辣</p>
-          </div>
-        </div>
-        <div class="product-card">
-          <img src="images/products/product_03_garlic_grilled.png" alt="蒜烤">
-          <div class="product-card-body">
-            <span class="product-tag">蒜烤</span>
-            <h4>蒜烤海鮮</h4>
-            <p>蒜香濃郁・吮指回味</p>
-          </div>
-        </div>
-        <div class="product-card">
-          <img src="images/products/product_04_spicy_grilled.png" alt="辣烤">
-          <div class="product-card-body">
-            <span class="product-tag">辣烤</span>
-            <h4>辣烤料理</h4>
-            <p>嗜辣者最愛・過癮享受</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interests Section -->
-  <section class="interests" id="interests">
-    <div class="container">
-      <div class="section-header">
-        <h2>興趣牆</h2>
-        <p>這些事情讓我生活充滿活力</p>
-      </div>
-      <div class="interests-grid">
-        <div class="interest-tag">
-          <span>🍜</span>
-          愛吃
-        </div>
-        <div class="interest-tag">
-          <span>🎮</span>
-          愛玩
-        </div>
-        <div class="interest-tag">
-          <span>📸</span>
-          愛分享
-        </div>
-        <div class="interest-tag">
-          <span>🛒</span>
-          愛購物
-        </div>
-        <div class="interest-tag">
-          <span>🐾</span>
-          愛養寵物
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Social Section -->
-  <section class="social" id="social">
-    <div class="container">
-      <div class="social-box">
-        <h2>追蹤我 🎉</h2>
-        <p>一起分享生活的點點滴滴</p>
-        <div class="social-stat">
-          <div class="stat">
-            <div class="stat-number">1,455</div>
-            <div class="stat-label">粉絲正在追蹤</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number">500+</div>
-            <div class="stat-label">篇貼文</div>
-          </div>
-        </div>
-        <a href="https://www.threads.net/@mmm999_39" class="threads-btn" target="_blank">
-          <span class="threads-icon">◎</span>
-          Threads 追起來
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>菲 @mmm999_39</h3>
-          <p>愛吃｜愛玩｜愛分享｜愛購物<br>⚡️愛養寵物 #我愛大元氣寵物</p>
-        </div>
-        <div class="footer-col">
-          <h4>快速連結</h4>
-          <a href="#features">精選內容</a>
-          <a href="#products">美食推薦</a>
-          <a href="#interests">興趣牆</a>
-        </div>
-        <div class="footer-col">
-          <h4>社群</h4>
-          <a href="https://www.threads.net/@mmm999_39" target="_blank">Threads</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2025 菲 @mmm999_39 · 個人娛樂/生活內容</p>
-        <p>Made with ❤️</p>
-      </div>
-    </div>
+    <div class="brand">菲 @mmm999_39</div>
+    <p>愛吃愛玩愛分享｜生活博主</p>
   </footer>
-
 </body>
 </html>
